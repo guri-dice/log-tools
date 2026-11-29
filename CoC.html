@@ -1,4 +1,8 @@
-<!doctype html><html><head><meta name="robots" content="noindex"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>TRPG 로그 변환기</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -83,7 +87,6 @@ details.grp>.in{display:grid;gap:10px;padding:2px 12px 12px}
 .resume p{margin:0;font-size:13px}
 .savebar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:12px;color:var(--muted)}
 .summary{margin:0;padding:8px 12px;background:var(--surface2);border:1px solid var(--line);border-radius:9px;font-size:12.5px;font-variant-numeric:tabular-nums}
-.bigcopy{width:100%;min-height:44px;font-size:15px;border-radius:10px}
 .editbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:10px;background:var(--surface2);border:1px solid var(--line);border-radius:10px}
 .editbar .grow{flex:1 1 200px;display:flex;gap:6px;min-width:0}
 .editbar .grow input{flex:1;min-width:0}
@@ -121,7 +124,7 @@ details.grp>.in{display:grid;gap:10px;padding:2px 12px 12px}
 .tc-x{margin-left:2px;padding:0 4px;border:0;background:none;color:var(--muted);font-size:14px;cursor:pointer;vertical-align:middle}.tc-x:hover{color:var(--ink)}
 .ava{display:block;width:30px;height:30px;padding:0;background:var(--surface2) center top/cover no-repeat;border:1px solid var(--line2);border-radius:7px;cursor:pointer}
 .ava.none{background:repeating-linear-gradient(45deg,var(--surface2) 0 4px,var(--line) 4px 8px)}
-tr.off td{opacity:.45}
+tr.off td:not(.keep){opacity:.45}
 .narr{display:grid;gap:6px}
 
 .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
@@ -147,10 +150,13 @@ tr.off td{opacity:.45}
 .modal .bar .btn{min-height:30px;padding:0 10px}
 #modalText{width:100%;height:50vh;font:12px/1.45 ui-monospace,Consolas,monospace;resize:vertical}
 #edText{width:100%;min-height:150px;padding:10px;font:15px/1.65 var(--f-body);resize:vertical}
+.ed-keys kbd{display:inline-block;min-width:1.6em;padding:0 5px;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;background:var(--surface);font:11px/1.6 var(--f-body);text-align:center}
+@media (hover:none){.ed-keys{display:none}}
 .ed-actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between}
 .ed-actions .row{gap:6px}
 </style>
-
+</head>
+<body>
 <div class="desk">
   <!-- ═════════ 설정 창 ═════════ -->
   <section class="win" aria-labelledby="t-set">
@@ -201,7 +207,7 @@ tr.off td{opacity:.45}
         </div>
         <div class="bgrow">
           <label class="lab" for="o-rollStyle"><span>주사위 결과</span>
-            <select id="o-rollStyle"><option value="bar">왼쪽 선 (기본)</option><option value="badge">결과 배지</option><option value="mini">미니멀</option><option value="tag">결과 오른쪽</option><option value="step">단계 칩</option></select>
+            <select id="o-rollStyle"><option value="bar">왼쪽 선 (기본)</option><option value="badge">결과 배지</option><option value="tag">결과 오른쪽</option><option value="step">단계 칩</option></select>
           </label>
         </div>
         <p class="hint" id="bgHint">글자색은 선택한 디자인을 따릅니다. 블로그 배경이 밝으면 흰색·Roll20, 어두우면 다크·코코포리아를 권장합니다.</p>
@@ -228,12 +234,12 @@ tr.off td{opacity:.45}
         </details>
 
         <details class="grp">
-          <summary>탭 <small id="sumTabs"></small></summary>
+          <summary>탭 · 잡담 <small id="sumTabs"></small></summary>
           <div class="in">
-            <p class="hint">탭 색을 고르면 그 탭의 줄과 접기 표시가 해당 색으로 바뀝니다. ↺ 를 누르면 기본으로 돌아갑니다.</p>
+            <p class="hint"><b>보이기</b>에서 탭마다 펼치기 · 작게 펼치기 · 접기 · 빼기를 고릅니다. 탭 색을 고르면 그 탭의 줄과 접기 표시가 해당 색으로 바뀌고, ↺ 를 누르면 기본으로 돌아갑니다.</p>
             <p class="hint" id="tabNote" hidden></p>
             <div class="list sunken">
-              <table class="tbl"><thead><tr><th>탭</th><th class="n">줄</th><th class="c">포함</th><th class="c">색</th><th>접기</th></tr></thead><tbody id="tabs"></tbody></table>
+              <table class="tbl"><thead><tr><th>탭</th><th class="n">줄</th><th>보이기</th><th class="c">색</th></tr></thead><tbody id="tabs"></tbody></table>
             </div>
           </div>
         </details>
@@ -272,7 +278,6 @@ tr.off td{opacity:.45}
           <div class="in">
             <div class="grid2">
               <label class="chk"><input type="checkbox" id="o-showTime">시간</label>
-              <label class="chk"><input type="checkbox" id="o-tabLabel">탭 이름 ([잡담] 등, 메인 제외)</label>
               <label class="chk"><input type="checkbox" id="o-showSystem">시스템 메시지 (수치 변화)</label>
               <label class="chk"><input type="checkbox" id="o-joinSame">같은 표정 연속 대사 합치기</label>
               <label class="chk"><input type="checkbox" id="o-avatars">얼굴</label>
@@ -283,7 +288,7 @@ tr.off td{opacity:.45}
           </div>
         </details>
 
-        <details class="grp" id="splitGrp">
+        <details class="grp">
           <summary>나눠서 올리기 <small id="splitHint">긴 로그용</small></summary>
           <div class="in">
             <label class="lab" for="o-split"><span>한 글에</span>
@@ -309,7 +314,7 @@ tr.off td{opacity:.45}
         <button class="btn sm" id="editMode" aria-pressed="false" type="button">✎ 수정 모드</button>
       </div>
       <div class="editbar" id="editBar" hidden>
-        <span class="hint" style="flex:1 1 100%">수정할 줄을 누르십시오. 줄을 수정·삭제하거나 위아래에 새 지문·대사를 추가할 수 있습니다. 지문에 <b>BGM : 곡 제목 + 유튜브 주소</b>를 넣으면 BGM 카드로 표시됩니다.</span>
+        <span class="hint" style="flex:1 1 100%">수정할 줄을 누르십시오. 줄을 수정·삭제하거나 위아래에 새 지문·대사를 추가할 수 있습니다. 줄 왼쪽의 <b>⠿</b>를 끌어 위치를 옮길 수 있습니다. 지문에 <b>BGM : 곡 제목 + 유튜브 주소</b>를 넣으면 BGM 카드로 표시됩니다.</span>
         <button class="btn sm" id="addEnd" type="button">+ 맨 끝에 지문</button>
         <button class="btn sm" id="undo" type="button" disabled>↶ 되돌리기</button>
         <button class="btn sm" id="resetAll" type="button">처음 상태로</button>
@@ -354,17 +359,20 @@ tr.off td{opacity:.45}
         <label class="lab" for="edTab"><span>탭</span><select id="edTab"></select></label>
       </div>
       <textarea id="edText" aria-label="내용"></textarea>
+      <p class="hint ed-keys">단축키 · <kbd>Alt</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> 한 칸 옮기기 · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> 저장 · <kbd>Esc</kbd> 닫기</p>
       <label class="chk"><input type="checkbox" id="edHide">이 줄은 블로그에 올리지 않기</label>
       <div class="ed-actions">
         <div class="row">
           <button class="btn sm" id="edAbove" type="button">↑ 위에 새 줄</button>
           <button class="btn sm" id="edBelow" type="button">↓ 아래에 새 줄</button>
+          <button class="btn sm" id="edMoveUp" type="button" aria-label="이 줄을 한 칸 위로 옮기기" title="Alt + ↑" aria-keyshortcuts="Alt+ArrowUp">▲ 위로 옮기기</button>
+          <button class="btn sm" id="edMoveDown" type="button" aria-label="이 줄을 한 칸 아래로 옮기기" title="Alt + ↓" aria-keyshortcuts="Alt+ArrowDown">▼ 아래로 옮기기</button>
           <button class="btn sm danger" id="edDelete" type="button">지우기</button>
         </div>
         <div class="row">
           <button class="btn sm" id="edReset" type="button">원래대로</button>
           <button class="btn" id="edCancel" type="button">취소</button>
-          <button class="btn primary" id="edSave" type="button">저장</button>
+          <button class="btn primary" id="edSave" type="button" title="Ctrl + Enter" aria-keyshortcuts="Control+Enter">저장</button>
         </div>
       </div>
     </div>
@@ -471,21 +479,18 @@ function forBg(color){
 
 /* ── 상태 ── */
 var S = { title:'', messages:[], avatars:{}, speakers:new Map(), channels:new Map(), uid:'ccf-000000', raw:'', file:'' };
-var O = { preset:'white', bgMode:'none', bgColor:'#ffffff', fold:'card', rollStyle:'bar', infoColor:'', autoContrast:true, font:'skin', size:'15',
-  showTitle:false, showTime:true, showEdited:false, showSystem:true, joinSame:true, lines:true, linkify:true, images:true, r20Style:true, numbers:'preview',
-  avatars:true, round:false, avBorder:true, avSize:'m',
-  narrFont:'noto-serif', narrAlign:'center', narrSize:'0', narrColor:'', narrB:false, narrI:true, narrU:false, narrS:false,
+var O = { preset:'white', bgMode:'none', bgColor:'#ffffff', rollStyle:'bar', infoColor:'', font:'skin', size:'15',
+  showTitle:false, showTime:true, showSystem:true, joinSame:true, lines:true, r20Style:true, numbers:'preview',
+  avatars:true, round:false, avSize:'m',
+  narrFont:'noto-serif', narrAlign:'center', narrB:false, narrI:true,
   split:'0' };
 var OPT_KEY = 'os95conv.options.v6';
 try { var saved = JSON.parse(localStorage.getItem(OPT_KEY) || 'null'); if(saved) Object.keys(O).forEach(function(k){ if(k in saved) O[k] = saved[k]; }); } catch(e) {}
-O.tabLabel = O.tabLabel !== false;
-// 화면에서 뺀 설정은 항상 이 값으로 고정
-var FIXED = { images:true, autoContrast:true, showEdited:false, linkify:true, avBorder:true, narrColor:'', narrU:false, narrS:false, narrSize:'0' };
-Object.keys(FIXED).forEach(function(k){ O[k] = FIXED[k]; });
 if(!MODES[O.preset]) O.preset = 'white';
 if(!FONT_BY_PENDING_OK(O.font)) O.font = 'skin';
 if(O.narrFont !== 'same' && !FONT_BY_PENDING_OK(O.narrFont)) O.narrFont = 'noto-serif';
 function FONT_BY_PENDING_OK(k){ var ok = false; FONTS.forEach(function(g){ g.items.forEach(function(f){ if(f.k === k) ok = true; }); }); return ok; }
+if(O.rollStyle === 'mini') O.rollStyle = 'bar';
 function saveOpts(){ try { localStorage.setItem(OPT_KEY, JSON.stringify(O)); } catch(e) {} }
 var CH_LABEL = { main:'메인', other:'잡담', info:'정보', whisper:'귓속말' };
 var AUTO_COLORS = ['#8bc34a','#ff9800','#4fc3f7','#f06292','#ba68c8','#ffd54f','#4db6ac','#e57373','#9575cd','#aed581'];
@@ -644,6 +649,10 @@ function rollClass(t){
 function splitDice(m){
   if(m.roll || m.system || !m.text || m.text.indexOf('＞') < 0) return;
   var t = m.text.trim();
+  if(/\(choice[^)]*\)\s*＞/.test(t)){
+    var vs = []; t.replace(/\(choice[^)]*\)\s*＞\s*([^\n]*)/g, function(_, v){ vs.push(v.trim().replace(/,\s*$/, '')); return _; });
+    m.text = '🎲'; m.roll = { cls:'', text:'choice ＞ ' + vs.join(', ') }; return;
+  }
   var a = t.match(/^([\s\S]*?)\s*(\(\s*\d*[dDbB]\d+[^)]*\)[\s\S]*＞[\s\S]*)$/) || t.match(/^(\S*\d*[dD]\d+\S*)\s*(＞[\s\S]*)$/);
   if(!a) return;
   m.text = a[1].trim() || '🎲';
@@ -716,6 +725,7 @@ function parseLogRaw(text){
       });
     });
   } else {
+    var simple = [];
     Array.prototype.forEach.call(doc.querySelectorAll('p'), function(p){
       var sp = p.querySelectorAll(':scope > span');
       if(sp.length < 3) return;
@@ -724,7 +734,17 @@ function parseLogRaw(text){
       var cm = (p.getAttribute('style') || '').match(/color\s*:\s*([^;]+)/);
       var t = sp[2].cloneNode(true);
       Array.prototype.forEach.call(t.querySelectorAll('br'), function(br){ br.replaceWith('\n'); });
-      msgs.push({ ch:key, label: CH_LABEL[key] || lab, system:false, forceNarr:false, speaker: sp[1].textContent.trim(), color: cm ? cm[1].trim() : '', avatar:null, time:'', edited:false, text:t.textContent.replace(/^\s+|\s+$/g, ''), roll:null, hidden:false });
+      var who = sp[1].textContent.trim(), sys = /^system$/i.test(who);
+      var one = { ch:key, label: CH_LABEL[key] || lab, system:sys, forceNarr:false, speaker: sys ? '' : who, color: cm ? cm[1].trim() : '', avatar:null, time:'', edited:false, text:t.textContent, roll:null, hidden:false };
+      msgs.push(one); simple.push(one);
+    });
+    // 로그 틀이 넣은 줄바꿈·들여쓰기만 지우고, 여러 줄 글의 앞 공백(가운데 맞춤용)은 남김
+    var ind = Infinity; simple.forEach(function(m){ var q = m.text.match(/^\n( *)\S/); if(q && q[1].length < ind) ind = q[1].length; });
+    simple.forEach(function(m){
+      var x = m.text;
+      if(ind !== Infinity && /^\n/.test(x)) x = x.slice(1 + ind).replace(/^([ \t]*\n)+/, '');
+      x = x.replace(/\s+$/, '');
+      m.text = x.indexOf('\n') < 0 ? x.trim() : x;
     });
   }
   msgs.forEach(function(m){ m.orig = m.text; });
@@ -740,7 +760,7 @@ function loadParsed(p, fileName, raw){
   S.uid = 'ccf-' + hash(S.title + '|' + p.messages.length + '|' + (p.messages[0] ? p.messages[0].text : ''));
   S.channels = new Map(); S.speakers = new Map();
   p.messages.forEach(function(m){
-    if(!S.channels.has(m.ch)) S.channels.set(m.ch, { key:m.ch, label: m.label || CH_LABEL[m.ch] || m.ch, include:true, fold:(m.folded ? (m.folded === 'auto' ? pal().fold : m.folded) : m.folded === '' ? '' : ((m.ch === 'info' || m.label === '정보') ? 'tag' : (m.ch === 'other' || m.ch === 'whisper' || m.label === '잡담') ? pal().fold : '')), showLabel:true, fg:'', bg:'' });
+    if(!S.channels.has(m.ch)) S.channels.set(m.ch, { key:m.ch, label: m.label || CH_LABEL[m.ch] || m.ch, include:true, fold:(m.folded ? (m.folded === 'auto' ? pal().fold : m.folded) : m.folded === '' ? '' : ((m.ch === 'info' || m.label === '정보') ? 'tag' : (m.ch === 'other' || m.ch === 'whisper' || m.label === '잡담') ? pal().fold : '')) });
     if(m.system || (m.forceNarr && !m.speaker)) return;
     var s = S.speakers.get(m.speaker);
     if(!s){ s = { orig:m.speaker, name:m.speaker, color:'', colors:{}, avatars:{}, narrator:false, hidden:false, avOverride:null }; S.speakers.set(m.speaker, s); }
@@ -761,7 +781,7 @@ function loadParsed(p, fileName, raw){
 /* ── 되돌리기 ── */
 var undoStack = [];
 function snapshot(){
-  undoStack.push(JSON.stringify({ m:S.messages, s:Array.from(S.speakers.entries()) }));
+  undoStack.push(JSON.stringify({ m:S.messages, s:Array.from(S.speakers.entries()), c:Array.from(S.channels.entries()) }));
   if(undoStack.length > 40) undoStack.shift();
   updateUndo();
 }
@@ -769,8 +789,8 @@ function updateUndo(){ $('undo').disabled = !undoStack.length; }
 function undo(){
   var st = undoStack.pop(); if(!st) return;
   var d = JSON.parse(st);
-  S.messages = d.m; S.speakers = new Map(d.s);
-  updateUndo(); renderChars(); refresh(); toast('되돌렸습니다');
+  S.messages = d.m; S.speakers = new Map(d.s); if(d.c) S.channels = new Map(d.c);
+  updateUndo(); renderChars(); if(d.c) renderTabs(); refresh(); toast('되돌렸습니다');
 }
 
 /* ── 메시지 판별 ── */
@@ -807,18 +827,17 @@ function richText(t, preview){
     if(rest.length <= 60 && rest.indexOf('\n') < 0 && (marked || !rest || (atEnd && rest.length <= 40))) return bgmCard(urls[0], title || 'BGM', src.trim());
   }
   var e = esc(t);
-  if(!O.linkify && !O.images) return e;
   return e.replace(URL_RE, function(u){
     var raw = u.replace(/&amp;/g, '&');
     if(bgmKind(raw)) return bgmCard(raw, 'BGM', raw);
-    if(O.images && isImg(raw)) return preview ? '<span class="pv-img">🖼 이미지 — 블로그에서는 그림으로 표시됩니다<small>' + u + '</small></span>' : '<img class="ccf-img" src="' + u + '" alt="" loading="lazy">';
-    return O.linkify ? '<a href="' + u + '" target="_blank" rel="noopener">' + u + '</a>' : u;
+    if(isImg(raw)) return preview ? '<span class="pv-img">🖼 이미지 — 블로그에서는 그림으로 표시됩니다<small>' + u + '</small></span>' : '<img class="ccf-img" src="' + u + '" alt="" loading="lazy">';
+    return '<a href="' + u + '" target="_blank" rel="noopener">' + u + '</a>';
   });
 }
 var AV = { s:[32,26], m:[40,30], l:[52,40] };
 
 /* 주사위 결과: 식 / 나온 값 / 판정 으로 나눠 표시 (글자 자체는 원문 그대로 남김 → 다시 불러와도 같음) */
-var ROLL_STYLES = { bar:1, badge:1, mini:1, tag:1, step:1 };
+var ROLL_STYLES = { bar:1, badge:1, tag:1, step:1 };
 function rollParts(r){
   var t = String(r.text || '').trim(), sep = '＞';
   var a = t.split(/\s*＞\s*/).filter(function(x){ return x !== ''; });
@@ -920,22 +939,21 @@ function optionCss(id, used, withNumbers){
   /* 한 줄 */
   c += P + ' .ccf-msg{position:relative;display:grid;grid-template-columns:' + a[0] + 'px minmax(0,1fr);column-gap:12px;align-items:start;margin:0;padding:12px 16px;border:0;border-bottom:1px solid ' + (O.lines ? M.line : 'transparent') + ';background:transparent}';
   c += P + '>.ccf-msg:last-child,' + P + ' .ccf-fold>.ccf-msg:last-child{border-bottom-color:transparent}';
-  c += P + ' .ccf-ava{display:block;width:' + a[0] + 'px;height:' + a[0] + 'px;margin:0;background:' + M.avBg + ' center top/cover no-repeat;border:' + (O.avBorder ? M.avBorder : '0') + ';border-radius:' + (O.round ? '50%' : (os ? '0' : '6px')) + '}';
+  c += P + ' .ccf-ava{display:block;width:' + a[0] + 'px;height:' + a[0] + 'px;margin:0;background:' + M.avBg + ' center top/cover no-repeat;border:' + M.avBorder + ';border-radius:' + (O.round ? '50%' : (os ? '0' : '6px')) + '}';
   c += P + ' .ccf-ava.ccf-nofa{background:none;border:0}';
   c += P + ' .ccf-body{min-width:0}';
   c += P + ' .ccf-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;margin:0 0 2px;line-height:1.4}';
   c += P + ' .ccf-name{font-size:.93em;font-weight:800}';
-  c += P + ' .ccf-time,' + P + ' .ccf-tab,' + P + ' .ccf-edit{color:' + M.muted + ';font-size:11px;font-weight:400}';
+  c += P + ' .ccf-time{color:' + M.muted + ';font-size:11px;font-weight:400}';
   c += P + ' .ccf-text{display:block;margin:0;color:' + M.fg + ';white-space:pre-wrap}';
   c += rollCss(P, M);
   /* 시스템 · 탭 */
   c += P + ' .ccf-msg.ccf-sys{display:block;padding:6px 16px 6px ' + (28 + a[0]) + 'px;background:' + M.sysBg + '}' + P + ' .ccf-sys .ccf-text{color:' + M.sysFg + ';font-size:.86em}';
   c += P + ' .ccf-msg[data-ch="other"]{background:' + M.otherBg + '}' + P + ' .ccf-msg[data-ch="other"] .ccf-text{color:' + M.otherFg + '}';
-  S.channels.forEach(function(ch){ var X = tabColor(ch, M); if(X){ var Q = P + ' .ccf-msg[data-ch="' + String(ch.key).replace(/["\\]/g, '') + '"]'; c += Q + '{background:' + X + (M.light ? '0b' : '10') + ';box-shadow:none}' + Q + ' .ccf-tab{color:' + X + '}'; } });
+  S.channels.forEach(function(ch){ var X = tabColor(ch, M); if(X){ var Q = P + ' .ccf-msg[data-ch="' + String(ch.key).replace(/["\\]/g, '') + '"]'; c += Q + '{background:' + X + (M.light ? '0b' : '10') + ';box-shadow:none}'; } });
   S.channels.forEach(function(ch){
     var sel = P + ' .ccf-msg.ccf-msg[data-ch="' + String(ch.key).replace(/["\\]/g, '') + '"]';
-    if(ch.bg) c += sel + '{background:' + ch.bg + '}';
-    if(ch.fg) c += sel + ' .ccf-text{color:' + ch.fg + '}';
+    if(ch.small && ch.include) c += sel + '{padding-top:3px;padding-bottom:3px;border-bottom-color:transparent}' + sel + ' .ccf-text,' + sel + ' .ccf-name{font-size:.86em}' + sel + ' .ccf-ava{display:none}';
   });
   /* 연속 대사 */
   c += P + ' .ccf-msg.ccf-joined{border-bottom-color:transparent;padding-bottom:2px}' + P + ' .ccf-msg.ccf-cont{padding-top:2px}';
@@ -943,10 +961,7 @@ function optionCss(id, used, withNumbers){
   c += P + ' .ccf-msg.ccf-narr{display:block;padding:10px 16px 10px ' + (28 + a[0]) + 'px}';
   if(O.narrAlign === 'center') c += P + ' .ccf-msg.ccf-narr{padding:14px 9%;text-align:center}';
   var nf = famStack(nk);
-  var nt = 'color:' + (O.narrColor || M.narr) + ';' + (nf ? 'font-family:' + nf + ';' : '') + 'font-weight:' + (O.narrB ? '700' : '400') + ';font-style:' + (O.narrI ? 'italic' : 'normal') + ';';
-  var deco = [O.narrU ? 'underline' : '', O.narrS ? 'line-through' : ''].filter(Boolean).join(' ');
-  if(deco) nt += 'text-decoration:' + deco + ';';
-  if(+O.narrSize) nt += 'font-size:' + O.narrSize + 'px;';
+  var nt = 'color:' + M.narr + ';' + (nf ? 'font-family:' + nf + ';' : '') + 'font-weight:' + (O.narrB ? '700' : '400') + ';font-style:' + (O.narrI ? 'italic' : 'normal') + ';';
   c += P + ' .ccf-msg.ccf-narr .ccf-text{' + nt + '}';
   c += P + ' .ccf-msg.ccf-narr.ccf-nn{padding-bottom:2px;border-bottom-color:transparent}' + P + ' .ccf-msg.ccf-narr.ccf-np{padding-top:2px}';
   /* 링크 · 그림 */
@@ -961,7 +976,7 @@ function optionCss(id, used, withNumbers){
   if(withNumbers) c += P + '.ccf-numbered .ccf-msg:not(.ccf-narr){padding-right:44px}' + (O.narrAlign === 'center' ? P + '.ccf-numbered .ccf-msg.ccf-narr{padding-left:max(9%,44px);padding-right:max(9%,44px)}' : P + '.ccf-numbered .ccf-msg.ccf-narr{padding-right:44px}') + P + ' .ccf-msg[data-no]::after{content:attr(data-no);position:absolute;right:10px;top:12px;color:' + M.muted + ';font:10px/1.4 ui-monospace,Menlo,monospace;opacity:.8}'
     + P + ' .ccf-msg.ccf-sys[data-no]::after{top:7px}' + P + ' .ccf-msg.ccf-cont[data-no]::after{top:5px}' + P + ' .ccf-msg.ccf-msg.ccf-narr.ccf-np[data-no]::after{top:4px}';
   /* 접기 디자인 */
-  c += P + ' .ccf-fold{display:block;margin:0;padding:0;border:0;background:none}' + P + ' .ccf-fold .ccf-tab{display:none}';
+  c += P + ' .ccf-fold{display:block;margin:0;padding:0;border:0;background:none}';
   c += P + ' .ccf-sum{list-style:none;cursor:pointer;user-select:none;-webkit-user-select:none}' + P + ' .ccf-sum::-webkit-details-marker{display:none}' + P + ' .ccf-sum::marker{content:""}';
   c += P + ' .ccf-sum:focus-visible{outline:2px solid ' + M.accent + ';outline-offset:-2px}';
   c += P + ' .ccf-fold{--ccf-acc:' + M.accent + '}';
@@ -1022,10 +1037,6 @@ function rollCss(P, M){
     c += R + ' .ccf-rf,' + R + ' .ccf-rs{color:' + M.muted + '}' + R + ' .ccf-rv{color:' + M.fg + '}' + R + ' .ccf-rs2{display:none}';
     c += R + ' .ccf-rr{display:inline-block;margin:0 0 0 6px;padding:0 .65em;border-radius:999px;font-size:.95em;line-height:1.55;border:1px solid ' + M.line2 + ';color:' + M.fg + '}';
     KS.forEach(function(k){ c += R + '.' + k[0] + ' .ccf-rv{color:' + k[1] + '}' + R + '.' + k[0] + ' .ccf-rr{color:' + k[1] + ';background:' + a(k[1], '1f') + ';border-color:' + a(k[1], '5c') + '}'; });
-  } else if(st === 'mini'){
-    c += R + '::before{content:"\\25B8  ";opacity:.7}' + R + ' .ccf-rf,' + R + ' .ccf-rs{opacity:.78}' + R + ' .ccf-rv{font-weight:inherit}' + R + ' .ccf-rr{font-weight:inherit}';
-    KS.forEach(function(k){ c += R + '.' + k[0] + '{color:' + k[1] + '}'; });
-    c += R + '.ccf-crit,' + R + '.ccf-fum{font-weight:700}';
   } else if(st === 'tag'){
     c += R + '{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;max-width:min(100%,32em);padding:2px 0}';
     c += R + ' .ccf-rl{min-width:0;color:' + M.muted + '}' + R + ' .ccf-rv{color:' + M.fg + '}' + R + ' .ccf-rs2{display:none}';
@@ -1049,7 +1060,6 @@ function shortTime(t){
   var h = t.match(/(\d{1,2}):(\d{2})(?::\d{2})?\s*$/);
   return h ? h[1] + ':' + h[2] : t;
 }
-function showTabLabel(c){ return O.tabLabel && S.platform !== 'Roll20' && S.channels.size > 1 && !(c && (c.key === 'main' || c.label === '메인')); }
 function msgHtml(m, i, f, preview, numbers){
   var cls = ['ccf-msg'];
   var narr = isNarr(m);
@@ -1074,8 +1084,7 @@ function msgHtml(m, i, f, preview, numbers){
   if(!f.cont){
     head = '<div class="ccf-meta"><span class="ccf-name" style="color:' + esc(color) + '">' + esc(nameOf(m)) + '</span>'
       + (O.showTime && m.time ? '<span class="ccf-time" title="' + esc(m.time) + '">' + esc(shortTime(m.time)) + '</span>' : '')
-      + (showTabLabel(c) ? '<span class="ccf-tab">[' + esc(c ? c.label : m.ch) + ']</span>' : '')
-      + (O.showEdited && m.edited ? '<span class="ccf-edit">[편집 완료]</span>' : '') + '</div>';
+      + '</div>';
   }
   return '<div' + a + '>' + av + '<div class="ccf-body">' + head + body + '</div></div>';
 }
@@ -1142,11 +1151,19 @@ function outputs(){
 }
 
 /* ── 설정 목록 ── */
-function foldOptions(v){
-  v = v === 'auto' ? pal().fold : v;
-  var h = '<option value="">안 접음</option>';
+function tabMode(c){ return !c.include ? 'off' : c.small ? 'small' : (foldOf(c) || ''); }
+function modeOptions(c){
+  var h = '<option value="">펼치기</option><option value="small">작게 펼치기</option>';
   FOLD_DESIGNS.forEach(function(d){ h += '<option value="' + d[0] + '">접기 · ' + d[1] + '</option>'; });
-  return h.replace('value="' + (v || '') + '"', 'value="' + (v || '') + '" selected');
+  h += '<option value="off">빼기 (블로그에 안 올림)</option>';
+  var v = tabMode(c);
+  return h.replace('value="' + v + '"', 'value="' + v + '" selected');
+}
+function setTabMode(c, v){
+  c.include = v !== 'off';
+  if(v === 'off') return;
+  c.small = v === 'small';
+  c.fold = v === 'small' ? '' : v;
 }
 function renderTabs(){
   var tb = $('tabs'); tb.innerHTML = '';
@@ -1154,14 +1171,12 @@ function renderTabs(){
   S.channels.forEach(function(c){
     var tr = document.createElement('tr'); if(!c.include) tr.className = 'off';
     tr.innerHTML = '<td><input type="text" aria-label="탭 이름" value="' + esc(c.label) + '"></td><td class="n">' + (counts[c.key] || 0) + '</td>'
-      + '<td class="c"><input type="checkbox" aria-label="로그에 포함"' + (c.include ? ' checked' : '') + '></td>'
-      + '<td class="c tcol"><input type="color" aria-label="' + esc(c.label) + ' 탭 색"><button type="button" class="tc-x" aria-label="' + esc(c.label) + ' 탭 색 기본으로" title="기본으로">↺</button></td>'
-      + '<td><select aria-label="' + esc(c.label) + ' 접기 방식">' + foldOptions(c.fold) + '</select></td>';
+      + '<td class="keep"><select aria-label="' + esc(c.label) + ' 보이는 방식">' + modeOptions(c) + '</select></td>'
+      + '<td class="c tcol"><input type="color" aria-label="' + esc(c.label) + ' 탭 색"><button type="button" class="tc-x" aria-label="' + esc(c.label) + ' 탭 색 기본으로" title="기본으로">↺</button></td>';
     var ins = tr.querySelectorAll('input');
     ins[0].addEventListener('input', function(){ c.label = ins[0].value; refresh(); });
-    ins[1].addEventListener('change', function(){ c.include = ins[1].checked; tr.className = c.include ? '' : 'off'; refresh(); });
     var sel = tr.querySelector('select');
-    sel.addEventListener('change', function(){ c.fold = sel.value; refresh(); });
+    sel.addEventListener('change', function(){ snapshot(); setTabMode(c, sel.value); tr.className = c.include ? '' : 'off'; renderParts(); refresh(); });
     var col = tr.querySelector('input[type=color]'), cx = tr.querySelector('.tc-x');
     function syncCol(){ var X = tabColor(c, pal()); col.value = X || toHex(pal().accent); col.classList.toggle('unset', !X); cx.style.visibility = c.color ? 'visible' : 'hidden'; }
     syncCol();
@@ -1236,6 +1251,12 @@ var PV_CSS = 'html{overflow-x:hidden}html,body{margin:0}'
   + ".entry-content{padding:20px 28px 34px;font:16px/1.78 'Pretendard','IBM Plex Sans KR','Apple SD Gothic Neo',sans-serif;letter-spacing:-.015em;word-break:keep-all}"
   + '@media(max-width:760px){.entry-content{padding:14px 16px 22px;font-size:15px}}'
   + 'body.editing .ccf-msg{cursor:pointer}body.editing .ccf-msg:hover{outline:1px dashed #6f8fb5;outline-offset:-2px}'
+  + 'body.editing .ccf-msg[data-i]{position:relative}'
+  + '.pv-grip{display:none;position:absolute;left:0;top:0;bottom:0;z-index:3;width:16px;align-items:flex-start;justify-content:center;padding-top:12px;color:#6f8fb5;font-size:13px;line-height:1;cursor:grab;opacity:.35;touch-action:none;user-select:none;-webkit-user-select:none}'
+  + 'body.editing .pv-grip{display:flex}body.editing .ccf-msg:hover>.pv-grip{opacity:1}.pv-grip:hover{background:rgba(111,143,181,.14)}'
+  + '@media (pointer:coarse){body.editing .pv-grip{opacity:.7;width:22px}}'
+  + 'body.pv-dragging,body.pv-dragging *{cursor:grabbing!important;user-select:none!important}.pv-src{opacity:.35}'
+  + '.pv-drop{position:fixed;left:0;right:0;z-index:9;height:3px;margin-top:-1.5px;background:#6f8fb5;border-radius:2px;pointer-events:none;box-shadow:0 0 0 2px rgba(111,143,181,.25)}.pv-drop[hidden]{display:none}'
   + '.pv-off{opacity:.3}.pv-off .ccf-text{text-decoration:line-through}'
   + '.pv-hit{outline:2px solid #e0a800!important;outline-offset:-2px}'
   + '.pv-flash{animation:pvf 1.2s ease-out}@keyframes pvf{0%{box-shadow:inset 0 0 0 2px #6f8fb5}100%{box-shadow:inset 0 0 0 2px transparent}}'
@@ -1256,7 +1277,7 @@ function applySession(d){
   S.file = d.file || ''; S.platform = d.platform || '코코포리아'; S.title = d.title || ''; S.uid = d.uid || S.uid; S.raw = d.raw || '';
   S.messages = d.messages || []; S.speakers = new Map(d.speakers || []); S.channels = new Map(d.channels || []); S.avatars = d.avatars || {}; S.sheetCss = d.sheetCss || ''; S.missing = [];
   S.channels.forEach(function(c){ if(c.fold === 'auto' || c.fold === 'os95') c.fold = pal().fold; if(c.fold === true) c.fold = pal().fold; });
-  if(d.options) Object.keys(O).forEach(function(k){ if(k in d.options && !(k in FIXED)) O[k] = d.options[k]; });
+  if(d.options) Object.keys(O).forEach(function(k){ if(k in d.options) O[k] = d.options[k]; });
   if(!MODES[O.preset]) O.preset = 'white';
   if(O.infoColor){ S.channels.forEach(function(c){ if(isInfoCh(c) && !c.color) c.color = O.infoColor; }); O.infoColor = ''; }
   saveOpts(); syncOptionInputs();
@@ -1321,6 +1342,7 @@ function renderPreview(){
       flashIdx = -1;
     }
     d.addEventListener('click', onPvClick);
+    initDrag(d); moveBusy = false;
   };
   var pg = pal().page, bg = [pg, isLightColor(pg) ? '#222222' : '#e6e6e6'];
   pv.srcdoc = '<!doctype html><html lang="ko"><head>' + PV_HEAD + '<style>' + PV_CSS + 'html,body{background:' + bg[0] + ';color:' + bg[1] + '}</style></head><body' + (editing ? ' class="editing"' : '') + '><div class="entry-content"><p style="margin:0 0 .6em">(블로그 본문 예시) 아래부터 로그입니다.</p>' + code + '</div></body></html>';
@@ -1359,7 +1381,7 @@ function openEditor(i, isNew){
   edIdx = i; edNew = !!isNew;
   fillEditorSelects(m);
   $('edWho').textContent = (isNew ? '새 줄 · ' : '') + (i + 1) + '번' + (m.time ? ' · ' + m.time : '') + (m.added ? ' · 직접 넣은 줄' : '') + (m.html ? ' · 서식 있는 줄 (내용을 수정하면 서식은 지워집니다)' : '');
-  $('edText').value = m.text;
+  $('edText').value = editorText(m);
   $('edHide').checked = !!m.hidden;
   $('edReset').disabled = !!m.added;
   $('editor').hidden = false;
@@ -1371,17 +1393,34 @@ function closeEditor(cancel){
   }
   $('editor').hidden = true; edIdx = -1; edNew = false;
 }
+/* 편집 창: 판정 줄은 '글 + 주사위 결과'를 한 덩어리로 보여 주고, 저장할 때 다시 나눔 (복사·붙여넣기로 옮겨도 판정으로 인식) */
+var SYS_LINE_RE = /^\[\s*(.+?)\s*\]\s*(.+?)\s*[:：]\s*(-?\d+)\s*(?:→|->)\s*(-?\d+)\s*$/;
+function joinRoll(m){ var t = m.text && m.text !== '🎲' ? m.text : ''; return (t ? t + ' ' : '') + m.roll.text; }
+function canJoin(m){
+  if(!m.roll || m.html || m.system) return false;
+  var t = { text: joinRoll(m), roll:null, system:false }; splitDice(t);
+  return !!t.roll && t.roll.text === m.roll.text && t.text === m.text;
+}
+function normDice(v){
+  if(v.indexOf('＞') >= 0) return v;
+  return v.replace(/(\(\s*\d*[dDbB]\d+[^)\n]*\))([^\n]*>[^\n]*)$/m, function(_, a, b){ return a + b.replace(/\s*>(?!=)\s*/g, ' ＞ '); });
+}
+function editorText(m){ return canJoin(m) ? joinRoll(m) : m.text; }
 function applyEditor(){
   var m = S.messages[edIdx];
   var who = $('edSpeaker').value;
-  if(m.html && $('edText').value !== m.text) m.html = null;
-  m.text = $('edText').value; m.hidden = $('edHide').checked; m.ch = $('edTab').value;
+  var v = $('edText').value, joined = canJoin(m);
+  if(m.html && v !== m.text) m.html = null;
+  if(!m.roll || (joined && v !== joinRoll(m))){ m.roll = null; m.text = normDice(v); var sys0 = m.system; m.system = false; splitDice(m); m.system = sys0; } else if(!joined) m.text = v;
+  m.hidden = $('edHide').checked; m.ch = $('edTab').value;
   if(who === SYS){ m.system = true; m.forceNarr = false; }
   else if(who === NARR){ m.system = false; m.forceNarr = true; }
   else {
     m.system = false; m.forceNarr = false;
     if(who !== m.speaker){ var s = S.speakers.get(who); m.speaker = who; m.color = ''; m.avatar = s ? s.avatar : null; }
   }
+  // '[ 이름 ] 부적 : 1 → 0' 꼴을 지문으로 붙여 넣으면 시스템(수치 변화) 줄로
+  if(m.forceNarr && !m.roll && SYS_LINE_RE.test(String(m.text).trim())){ m.system = true; m.forceNarr = false; }
 }
 function insertAt(pos, ref){
   var m = { ch: ref ? ref.ch : 'main', label:'', system:false, forceNarr:true, speaker:'', color:'', avatar:null, time:'', edited:false, text:'', orig:'', roll:null, hidden:false, added:true };
@@ -1414,7 +1453,127 @@ function addNear(offset){
 }
 $('edAbove').addEventListener('click', function(){ addNear(0); });
 $('edBelow').addEventListener('click', function(){ addNear(1); });
-$('edReset').addEventListener('click', function(){ if(edIdx < 0) return; var m = S.messages[edIdx]; $('edText').value = m.orig != null ? m.orig : m.text; $('edHide').checked = false; });
+
+/* ── 줄 옮기기: 버튼 · 끌어서 놓기 ── */
+function moveMsg(from, to){
+  /* to: 옮긴 뒤 이 줄이 놓일 위치(옮기기 전 기준 인덱스, 그 앞에 끼움) */
+  if(from < 0 || from >= S.messages.length) return -1;
+  if(to === from || to === from + 1) return from;
+  var m = S.messages.splice(from, 1)[0];
+  if(to > from) to--;
+  S.messages.splice(to, 0, m);
+  return to;
+}
+function shownUnits(){
+  /* 보이는 줄 하나 = 한 칸, 닫힌 접기 묶음 = 한 칸 */
+  var d = $('pv').contentDocument, out = []; if(!d) return out;
+  Array.prototype.forEach.call(d.querySelectorAll('.ccf-msg[data-i]'), function(el){
+    var i = +el.getAttribute('data-i'), cl = el.closest('details:not([open])'), last = out[out.length - 1];
+    if(getComputedStyle(el).display === 'none' && !cl) return;
+    if(cl && last && last.fold === cl){ last.last = i; return; }
+    out.push({ fold:cl, first:i, last:i });
+  });
+  return out;
+}
+var moveBusy = false, moveBusyT = null;
+function moveStep(dir){
+  if(moveBusy) return;
+  if(edIdx < 0 || edNew && !String($('edText').value).trim()) return;
+  var us = shownUnits(), p = -1, to, k;
+  for(k = 0; k < us.length; k++){ if(!us[k].fold && us[k].first === edIdx){ p = k; break; } }
+  if(p >= 0){
+    var nb = us[p + dir]; if(!nb){ toast(dir < 0 ? '맨 위 줄입니다' : '맨 아래 줄입니다'); return; }
+    to = dir < 0 ? nb.first : nb.last + 1;
+  } else {
+    to = dir < 0 ? edIdx - 1 : edIdx + 2;
+    if(to < 0 || to > S.messages.length){ toast(dir < 0 ? '맨 위 줄입니다' : '맨 아래 줄입니다'); return; }
+  }
+  if(!edNew) snapshot();
+  applyEditor();
+  var at = moveMsg(edIdx, to);
+  $('editor').hidden = true; edIdx = -1;
+  var keepNew = edNew; edNew = false;
+  flashIdx = at; refresh(); openEditor(at, keepNew);
+  moveBusy = true; clearTimeout(moveBusyT); moveBusyT = setTimeout(function(){ moveBusy = false; }, 1500);
+}
+$('edMoveUp').addEventListener('click', function(){ moveStep(-1); });
+$('edMoveDown').addEventListener('click', function(){ moveStep(1); });
+$('editor').addEventListener('keydown', function(e){
+  if($('editor').hidden) return;
+  if(e.altKey && !e.ctrlKey && !e.metaKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')){ e.preventDefault(); moveStep(e.key === 'ArrowUp' ? -1 : 1); return; }
+  if((e.ctrlKey || e.metaKey) && e.key === 'Enter'){ e.preventDefault(); $('edSave').click(); }
+});
+
+var dragSuppressClick = false;
+function initDrag(d){
+  Array.prototype.forEach.call(d.querySelectorAll('.ccf-msg[data-i]'), function(el){
+    if(el.querySelector(':scope>.pv-grip')) return;
+    var g = d.createElement('span'); g.className = 'pv-grip'; g.textContent = '⠿'; g.setAttribute('aria-hidden', 'true'); g.title = '끌어서 옮기기';
+    el.appendChild(g);
+  });
+  var line = d.createElement('div'); line.className = 'pv-drop'; line.hidden = true; d.body.appendChild(line);
+  var win = d.defaultView, st = null;
+  function target(x, y){
+    var hit = d.elementFromPoint(Math.max(24, Math.min(x, win.innerWidth - 24)), y); if(!hit) return null;
+    var row = hit.closest('.ccf-msg[data-i]'), fold = hit.closest('details.ccf-fold');
+    if(row && getComputedStyle(row).display === 'none') row = null;
+    if(fold && !fold.open){
+      var all = fold.querySelectorAll('.ccf-msg[data-i]'); if(!all.length) return null;
+      var r0 = fold.getBoundingClientRect(), lower = y > r0.top + r0.height / 2;
+      return { el:fold, i:+(lower ? all[all.length - 1] : all[0]).getAttribute('data-i'), after:lower };
+    }
+    if(!row) return null;
+    var r = row.getBoundingClientRect();
+    return { el:row, i:+row.getAttribute('data-i'), after:y > r.top + r.height / 2 };
+  }
+  function show(t){
+    if(!t || t.i === st.from){ line.hidden = true; st.t = null; return; }
+    var r = t.el.getBoundingClientRect(), lg = d.querySelector('.ccf-log'), lr = lg ? lg.getBoundingClientRect() : { left:0, width:win.innerWidth };
+    line.style.top = (t.after ? r.bottom : r.top) + 'px'; line.style.left = lr.left + 'px'; line.style.width = lr.width + 'px';
+    line.hidden = false; st.t = t;
+  }
+  function tick(){
+    if(!st) return;
+    var v = 0; if(st.y < 48) v = -Math.ceil((48 - st.y) / 4); else if(st.y > win.innerHeight - 48) v = Math.ceil((st.y - win.innerHeight + 48) / 4);
+    if(v){ win.scrollBy(0, v); show(target(st.x, st.y)); }
+    st.raf = win.requestAnimationFrame(tick);
+  }
+  function end(drop){
+    if(!st) return;
+    var s0 = st; st = null;
+    win.cancelAnimationFrame(s0.raf); line.hidden = true; d.body.classList.remove('pv-dragging'); s0.row.classList.remove('pv-src');
+    try{ s0.grip.releasePointerCapture(s0.pid); }catch(e){}
+    if(!drop || !s0.moved || !s0.t) return;
+    var to = s0.t.i + (s0.t.after ? 1 : 0);
+    if(to === s0.from || to === s0.from + 1) return;
+    snapshot();
+    var at = moveMsg(s0.from, to);
+    flashIdx = at; refresh(); toast('줄을 옮겼습니다. 되돌리기로 취소할 수 있습니다');
+  }
+  d.addEventListener('pointerdown', function(e){
+    var g = e.target.closest && e.target.closest('.pv-grip'); if(!g || !editing || e.button > 0) return;
+    e.preventDefault(); e.stopPropagation();
+    var row = g.parentNode;
+    st = { from:+row.getAttribute('data-i'), row:row, grip:g, pid:e.pointerId, x:e.clientX, y:e.clientY, sx:e.clientX, sy:e.clientY, moved:false, t:null, raf:0 };
+    try{ g.setPointerCapture(e.pointerId); }catch(err){}
+  });
+  d.addEventListener('pointermove', function(e){
+    if(!st || e.pointerId !== st.pid) return;
+    st.x = e.clientX; st.y = e.clientY;
+    if(!st.moved){
+      if(Math.abs(st.y - st.sy) + Math.abs(st.x - st.sx) < 5) return;
+      st.moved = true; dragSuppressClick = true; d.body.classList.add('pv-dragging'); st.row.classList.add('pv-src'); st.raf = win.requestAnimationFrame(tick);
+    }
+    e.preventDefault(); show(target(st.x, st.y));
+  });
+  d.addEventListener('pointerup', function(e){ if(st && e.pointerId === st.pid) end(true); });
+  d.addEventListener('pointercancel', function(){ end(false); });
+  d.addEventListener('keydown', function(e){ if(e.key === 'Escape') end(false); });
+  d.addEventListener('click', function(e){
+    if(dragSuppressClick || (e.target.closest && e.target.closest('.pv-grip'))){ e.stopPropagation(); e.preventDefault(); dragSuppressClick = false; }
+  }, true);
+}
+$('edReset').addEventListener('click', function(){ if(edIdx < 0) return; var m = S.messages[edIdx]; $('edText').value = m.orig != null ? (m.roll && canJoin(m) ? joinRoll({ text:m.orig, roll:m.roll }) : m.orig) : editorText(m); $('edHide').checked = false; });
 $('edCancel').addEventListener('click', function(){ closeEditor(true); });
 $('edClose').addEventListener('click', function(){ closeEditor(true); });
 $('editor').addEventListener('click', function(e){ if(e.target === this) closeEditor(true); });
@@ -1429,14 +1588,11 @@ $('addEnd').addEventListener('click', function(){
 /* 찾기 */
 var hitIdx = -1;
 function findNext(){
-  var q = $('q').value.trim(), scope = 'all';
+  var q = $('q').value.trim();
   var d = $('pv').contentDocument;
   if(!q || !d) return;
   Array.prototype.forEach.call(d.querySelectorAll('.pv-hit'), function(x){ x.classList.remove('pv-hit'); });
-  var hits = Array.prototype.filter.call(d.querySelectorAll('.ccf-msg'), function(el){
-    var src = scope === 'name' ? el.querySelector('.ccf-name') : scope === 'text' ? el.querySelector('.ccf-text') : el;
-    return src && src.textContent.indexOf(q) >= 0;
-  });
+  var hits = Array.prototype.filter.call(d.querySelectorAll('.ccf-msg'), function(el){ return el.textContent.indexOf(q) >= 0; });
   if(!hits.length){ toast('찾는 내용이 없습니다'); return; }
   hitIdx = (hitIdx + 1) % hits.length;
   var h = hits[hitIdx], det = h.closest('details'); if(det) det.open = true;
@@ -1496,7 +1652,7 @@ function bindOpt(id, key, type, after){
   if(type !== 'chk' && el.value !== String(O[key])){ O[key] = el.value; }
   el.addEventListener('change', function(){ O[key] = type === 'chk' ? el.checked : el.value; saveOpts(); if(after) after(); refresh(); });
 }
-['showTitle','showTime','tabLabel','showSystem','joinSame','lines','avatars','round','r20Style'].forEach(function(k){ bindOpt('o-' + k, k, 'chk'); });
+['showTitle','showTime','showSystem','joinSame','lines','avatars','round','r20Style'].forEach(function(k){ bindOpt('o-' + k, k, 'chk'); });
 ['font','size','numbers','avSize','narrFont','narrAlign','split','rollStyle'].forEach(function(k){ bindOpt('o-' + k, k); });
 function syncBg(){
   $('o-bgColor').hidden = O.bgMode !== 'custom';
@@ -1524,16 +1680,14 @@ syncPresetCards(); syncBg();
   el.setAttribute('aria-pressed', String(!!O[k]));
   el.addEventListener('click', function(){ O[k] = !O[k]; el.setAttribute('aria-pressed', String(O[k])); saveOpts(); refresh(); });
 });
-function syncNarrColor(){}
 function syncOptionInputs(){
-  ['showTitle','showTime','tabLabel','showSystem','joinSame','lines','avatars','round','r20Style'].forEach(function(k){ var el = $('o-' + k); if(el) el.checked = !!O[k]; });
+  ['showTitle','showTime','showSystem','joinSame','lines','avatars','round','r20Style'].forEach(function(k){ var el = $('o-' + k); if(el) el.checked = !!O[k]; });
   if(!ROLL_STYLES[O.rollStyle]) O.rollStyle = 'bar';
   ['font','size','numbers','avSize','narrFont','narrAlign','split','bgMode','rollStyle'].forEach(function(k){ var el = $('o-' + k); if(el) el.value = O[k]; });
   $('o-bgColor').value = toHex(O.bgColor);
   ['narrB','narrI'].forEach(function(k){ $('o-' + k).setAttribute('aria-pressed', String(!!O[k])); });
   syncPresetCards(); syncBg();
 }
-syncNarrColor();
 $('title').addEventListener('input', function(){ S.title = $('title').value; refresh(); });
 
 function readText(f){ return new Promise(function(res, rej){ var r = new FileReader(); r.onload = function(){ res(String(r.result || '')); }; r.onerror = function(){ rej(r.error); }; r.readAsText(f, 'utf-8'); }); }
@@ -1671,5 +1825,5 @@ markSampleNarr();
 checkResume();
 })();
 </script>
-
-</body></html>
+</body>
+</html>
